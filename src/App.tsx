@@ -38,6 +38,10 @@ function App() {
     }, 1000);
   };
 
+  useEffect(() => {
+    console.log(isTransitioning)
+  }, [isTransitioning])
+
   useEffect(()=> {
     const handleResize = () => {
       if(window.innerWidth > 1024) {

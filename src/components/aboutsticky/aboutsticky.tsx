@@ -134,12 +134,32 @@ export default function AboutSticky({ contactModalIsOpen, setContactModalIsOpen,
     return(
         <div className="relative h-[500dvh]" ref={containerRef}>
                 <div className="sticky h-dvh w-full top-0">
-                    <div className="absolute inset-0 flex z-1 stripes-container overflow-hidden">
-                        {stripeWidth.map((width, index) => (
-                            <div className="h-dvh shrink-0 scale-x-[1.5]" key={`${width}` + `${index}`} style={{ width: `${width}%` }}>
-                                <div className="h-dvh bg-neutral-900 background-bloc w-full origin-right" />
-                            </div>
-                        ))}
+                    <div
+                        className="absolute inset-0 z-1 stripes-container overflow-hidden"
+                        style={{ containerType: "inline-size" }}
+                    >
+                        {stripeWidth.map((width, index) => {
+                            const offset = stripeWidth.slice(0, index).reduce((a, b) => a + b, 0)
+                            // reproduit le chevauchement de ton scale-x-[1.5]
+                            const left = offset - width * 0.25
+
+                            return (
+                                <div
+                                    className="absolute top-0 h-dvh overflow-hidden background-bloc"
+                                    key={index}
+                                    style={{ left: `${left}%`, width: `${width * 1.5}%` }}
+                                >
+                                    <img
+                                        src="/images/background-sticky.webp"
+                                        alt=""
+                                        className="absolute top-0 h-dvh max-w-none object-cover"
+                                        style={{ width: "100cqw", left: `${-left}cqw` }}
+                                    />
+                                    {/* voile sombre pour garder tes titres blancs lisibles */}
+                                    <div className="absolute inset-0 bg-black/40" />
+                                </div>
+                            )
+                        })}
                     </div>
                     <div className="absolute h-dvh w-full flex items-center justify-center z-2 title-container">
                         <div className="relative flex items-center justify-center">

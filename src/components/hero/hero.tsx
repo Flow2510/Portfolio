@@ -60,9 +60,8 @@ export default function Hero({ isDesktop, navigateWithTransition } : HeroProps) 
                         <span>{time}</span>
                     </p>
                 :
-                    <p className="flex gap-1.5 items-center uppercase animated-item">
+                    <p className="flex flex-col gap-1.5 uppercase animated-item">
                         <span>{t('hero.developer')}</span>
-                        <span className="h-1 w-1 bg-neutral-950 inline-block rounded-full"></span>
                         <span>Perpignan, Fr</span>
                     </p>
                 }

@@ -1,7 +1,6 @@
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
 
 type LoaderTypes = {
     readonly isLoading: boolean;
@@ -11,31 +10,29 @@ type LoaderTypes = {
 
 export default function Loader({ isLoading, setIsLoading, isTransitioning } : LoaderTypes) {
     const loaderRef = useRef<HTMLDivElement>(null)
-    const { pathname } = useLocation()
 
     useGSAP(() => {
-    if (!isLoading) return;
+        const blocks = gsap.utils.toArray('.background-bloc-loader')
 
-    const blocks = gsap.utils.toArray('.background-bloc-loader');
+        if (isLoading) {
+            gsap.fromTo(blocks, { yPercent: 0 }, {
+                yPercent: -100,
+                duration: 0.6,
+                ease: "power4.inOut",
+                stagger: { each: 0.15, from: "end" },
+                onComplete: () => setIsLoading(false)
+            })
+            return
+        }
 
-    gsap.killTweensOf(blocks);
-
-    gsap.to(blocks, {
-        yPercent: -100,
-        stagger: {
-            each: 0.15,
-            from: "end"
-        },
-        ease: "power4.inOut",
-        duration: 0.6,
-        onComplete: () => setIsLoading(false)
-    });
-
-}, {
-    scope: loaderRef,
-    dependencies: [pathname, isLoading],
-    revertOnUpdate: true
-});
+        gsap.to(blocks, {
+            yPercent: isTransitioning ? 0 : -100,
+            duration: 0.6,
+            ease: "power4.inOut",
+            stagger: { each: 0.15, from: isTransitioning ? "start" : "end" },
+            overwrite: "auto"
+        })
+    }, { scope: loaderRef, dependencies: [isLoading, isTransitioning] })
 
     useEffect(() => {
         gsap.to('.background-bloc-loader', {
