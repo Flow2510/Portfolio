@@ -7,22 +7,22 @@
     "link": "https://the-motion-library.vercel.app/",
     "type": "Playground",
     "videos": [
-      "/videos/motion-library-body.mp4",
-      "/videos/motion-library-collection.mp4"
+      "/videos/the-motion-library-hero.mp4",
+      "/videos/the-motion-library-body.mp4"      
     ],
     "images": {
       "mockup": [
-        "/images/the-motion-library/mockup/motion-library-computer-mockup.webp",
-        "/images/the-motion-library/mockup/motion-library-phone-mockup.webp"
+        "/images/the-motion-library/mockup/the-motion-library-mockup-laptop.webp",
+        "/images/the-motion-library/mockup/the-motion-library-mockup-mobile.webp"
       ],
       "desktop": [
-        "/images/the-motion-library/desktop/motion-library-desktop-hero.webp",
-        "/images/the-motion-library/desktop/motion-library-desktop-favorite.webp"
+        "/images/the-motion-library/desktop/the-motion-library-desktop-hero.webp",
+        "/images/the-motion-library/desktop/the-motion-library-desktop-gallery.webp"
       ],
       "mobile": [
-        "/images/the-motion-library/mobile/motion-library-mobile-gallery.webp",
-        "/images/the-motion-library/mobile/motion-library-mobile-animation.webp",
-        "/images/the-motion-library/mobile/motion-library-mobile-hero.webp"
+        "/images/the-motion-library/mobile/the-motion-library-mobile-hero.webp",
+        "/images/the-motion-library/mobile/the-motion-library-mobile-animation.webp",
+        "/images/the-motion-library/mobile/the-motion-library-mobile-footer.webp"
       ],
       "background": [
         "/images/the-motion-library/background1.webp",

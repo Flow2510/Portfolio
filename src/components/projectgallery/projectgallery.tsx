@@ -130,13 +130,13 @@ export default function ProjectGallery({ selectedProject } : ProjectGalleryProps
                 </div>
             </div>
             <div className="w-full overflow-hidden flex gap-5 max-w-200 m-auto p-2.5 md:p-5" ref={containerRef}>
-                <div className="bg-neutral-500 w-full aspect-1/2 mobile-image-left mobile-image-gallery border">
+                <div className="bg-neutral-500 w-full aspect-1/2 mobile-image-left mobile-image-gallery shadow">
                     <img src={selectedProject.images.mobile[0]} className="w-full h-full object-cover" alt={t(`${selectedProject.id}.alts.mobile.0`)} />
                 </div>
-                <div className="bg-neutral-700 w-full aspect-1/2 mobile-image-center mobile-image-gallery border">
+                <div className="bg-neutral-700 w-full aspect-1/2 mobile-image-center mobile-image-gallery shadow">
                     <img src={selectedProject.images.mobile[1]} className="w-full h-full object-cover" alt={t(`${selectedProject.id}.alts.mobile.1`)} />
                 </div>
-                <div className="bg-neutral-500 w-full aspect-1/2 mobile-image-right mobile-image-gallery border">
+                <div className="bg-neutral-500 w-full aspect-1/2 mobile-image-right mobile-image-gallery shadow">
                     <img src={selectedProject.images.mobile[2]} className="w-full h-full object-cover" alt={t(`${selectedProject.id}.alts.mobile.2`)} />
                 </div>
             </div>
