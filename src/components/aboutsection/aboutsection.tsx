@@ -102,15 +102,9 @@ export default function AboutSection() {
                 <p className="animated-item text-neutral-500">
                     {t("about.info.about.text2")}
                 </p>
-                <p className="animated-item text-neutral-500">
+                <p className="animated-item text-neutral-500 pb-25">
                     {t("about.info.about.text3")}
                 </p>                
-            </div>
-            <div className="w-full p-2.5 md:p-5 flex flex-col gap-5 max-w-150 m-auto pb-15 md:pb-20 lg:pb-25">
-                <h3 className="font-[italianno] text-4xl animated-item">02 - {t("about.info.stack.title")}</h3>
-                <p className="text-neutral-500 animated-item">
-                    React · TypeScript ·  Tailwind CSS · GSAP · Motion
-                </p>
             </div>
         </section>
     )

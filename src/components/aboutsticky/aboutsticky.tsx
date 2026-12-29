@@ -1,265 +1,171 @@
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
-import { useEffect, useRef, useState } from "react"
-import HoverTranslate from "../hovertranslate/hovertranslate";
-import ContactButton from "../contactbutton/contactbutton";
-import { useTranslation } from "react-i18next";
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
+import { useEffect, useRef } from "react"
+import data from '../../data/projects.json'
+import Lenis from "lenis"
 
-type AboutStickyTypes = {
-    readonly setContactModalIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-    readonly contactModalIsOpen: boolean;
-    readonly navigateWithTransition: (path: string) => void
+gsap.registerPlugin(ScrollTrigger, SplitText)
+
+type AboutStickyProps = {
+    readonly isDesktop: boolean;
 }
 
-export default function AboutSticky({ contactModalIsOpen, setContactModalIsOpen, navigateWithTransition } : AboutStickyTypes) {
+export default function AnimatedCta({ isDesktop } : AboutStickyProps){
+    const sectionRef = useRef<HTMLElement>(null)
     const containerRef = useRef<HTMLDivElement>(null)
-    const { t } = useTranslation();
-    const [isHovered, setIsHovered] = useState(false)
-    const [linkIsHovered, setLinkIsHovered] = useState(false)
-
-    const [stripeWidth] = useState(() => {
-        const n = 20
-        const unit = 100 / (n * (n + 1) / 2)
-        return Array.from({ length: n }, (_, i) => unit * (i + 1))
-    })
+    const imagesContainerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const linkItems = gsap.utils.toArray<HTMLDivElement>(".link-item");
-        const xPosition = [-1, 1, -1, 1];
-        const yPosition = [-1, -1, 1, 1];
+        const lenis = new Lenis()
+        lenis.on("scroll", ScrollTrigger.update)
+        const raf = (time: number) => lenis.raf(time * 1000)
+        gsap.ticker.add(raf)
+        gsap.ticker.lagSmoothing(0)
 
-        linkItems.forEach((item, index) => {
-            gsap.to(item, {
-                x: linkIsHovered ? xPosition[index] : 0,
-                y: linkIsHovered ? yPosition[index] : 0,
-                scale: linkIsHovered ? 1.2: 1
-            });
-        });
-
-        gsap.to('.link-item-container', {
-            rotateZ: linkIsHovered ? 90 : 0,
-            duration: linkIsHovered ? 0.3 : 0
-        });
-    }, [linkIsHovered])
+        return () => {
+            gsap.ticker.remove(raf)
+            lenis.destroy()
+        }
+    }, [])
 
     useGSAP(() => {
-        if (!containerRef.current) return
+        if (!sectionRef.current || !containerRef.current || !imagesContainerRef.current) return
 
+        const images = gsap.utils.toArray<HTMLDivElement>(".image")
+
+        gsap.set('.sticky-container', {
+            scaleX: 0.75
+        })
+
+        gsap.set(images, {
+            clipPath: "inset(50% 50% 50% 50%)"
+        })
+
+        const paragraph = SplitText.create(".paragraph", {
+            type: "lines",
+            mask: "lines"
+        })
+
+        gsap.set(paragraph.lines, {
+            yPercent: 100
+        })
+
+        gsap.set(imagesContainerRef.current, {
+            y: "100dvh",
+        })
+
+        const reveal = () => {
+            images.forEach((image) => {
+                const { top, height } = image.getBoundingClientRect()
+                const ligne = window.innerHeight * 0.9
+
+                const progress = gsap.utils.clamp(0, 1, (ligne - top) / height)
+
+                image.style.clipPath = `inset(${50 * (1 - progress)}%)`
+            })
+        }
+        
         const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: "top center",
-                end: "bottom bottom",
-                scrub: true,
+            onUpdate: reveal,
+            scrollTrigger:{
+                trigger: sectionRef.current,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
             }
         })
 
-        const tlIndex = gsap.timeline({
-            scrollTrigger: {
-                trigger: containerRef.current,
-                start: "top top",
-                end: "75% bottom",
-                scrub: true,
-            }
+        tl.to('.sticky-container', {
+            scaleX: 1
         })
 
-        tlIndex.to('.first-index', {
-            yPercent: 100
+        tl.to(imagesContainerRef.current, {
+            y: -imagesContainerRef.current.scrollHeight,
+            duration: isDesktop? 5 : 2,
+            ease: "none"
         })
 
-        tlIndex.to('.second-index', {
-            yPercent: 100
+        tl.to(paragraph.lines, {
+            yPercent: 0,
+            stagger: 0.05
+        }, isDesktop ? "<25%" : "<75%")
+
+        tl.to(paragraph.lines, {
+            yPercent: -100,
+            stagger: 0.05
+        }, isDesktop ? "-=1" : "+=1")
+
+        tl.to('.sticky-container', {
+            scaleX: 0.5
         })
-
-        tl.fromTo('.first-title', {
-            opacity: 0,
-            y: 200
-        }, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.2
-        })
-
-        tl.to('.first-title', {
-            opacity: 0,
-            y: -200,
-            duration: 1,
-            stagger: 0.2
-        }, "+=1.5")
-
-        tl.fromTo('.second-title', {
-            opacity: 0,
-            y: 200
-        }, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            stagger: 0.2
-        })
-
-        tl.to('.second-title', {
-            opacity: 0,
-            y: -200,
-            duration: 1,
-            stagger: 0.2
-        }, "+=1.5")
-
-        tl.to(".background-bloc", {
-            scaleX: 0,
-            stagger: 0.1,
-            duration: 0.75,
-        })
-
-        tl.to(['.title-container', ".stripes-container"], {
-            pointerEvents: "none",
-            duration: 0
-        })
-    }, {scope: containerRef})
-
-    const backToTop = () => {
-        window.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: "smooth",
-        });
-    }
-
-    useEffect(() => {
-        gsap.to(".back-to-top-container", {
-            xPercent: isHovered? 0 : 110
-        })
-    }, [isHovered])
+    }, { scope: sectionRef, dependencies: [isDesktop] })
 
     return(
-        <div className="relative h-[500dvh]" ref={containerRef}>
-                <div className="sticky h-dvh w-full top-0">
-                    <div
-                        className="absolute inset-0 z-1 stripes-container overflow-hidden"
-                        style={{ containerType: "inline-size" }}
-                    >
-                        {stripeWidth.map((width, index) => {
-                            const offset = stripeWidth.slice(0, index).reduce((a, b) => a + b, 0)
-                            // reproduit le chevauchement de ton scale-x-[1.5]
-                            const left = offset - width * 0.25
-
-                            return (
-                                <div
-                                    className="absolute top-0 h-dvh overflow-hidden background-bloc"
-                                    key={index}
-                                    style={{ left: `${left}%`, width: `${width * 1.5}%` }}
-                                >
-                                    <img
-                                        src="/images/background-sticky.webp"
-                                        alt=""
-                                        className="absolute top-0 h-dvh max-w-none object-cover"
-                                        style={{ width: "100cqw", left: `${-left}cqw` }}
-                                    />
-                                    {/* voile sombre pour garder tes titres blancs lisibles */}
-                                    <div className="absolute inset-0 bg-black/40" />
-                                </div>
-                            )
-                        })}
+        <div className="">            
+            <section className="relative w-full h-[500dvh] text-neutral-50" ref={sectionRef}>
+                <div className="sticky top-0 left-0 h-dvh w-full bg-neutral-900 overflow-hidden lg:flex sticky-container">
+                    <div className="absolute w-full h-full top-1/2 left-1/2 -translate-1/2 flex items-center max-w-150 justify-center">
+                        <img
+                            src="/images/background.webp"
+                            className="h-full w-full object-cover grayscale-100 opacity-30 fade-image"
+                            alt=""
+                        />
                     </div>
-                    <div className="absolute h-dvh w-full flex items-center justify-center z-2 title-container">
-                        <div className="relative flex items-center justify-center">
-                            <h2 className="flex flex-col items-center text-neutral-50">
-                                <span className="font-[antonio] text-7xl md:text-8xl uppercase pr-10 first-title text-nowrap">
-                                    {t('about.sticky.first-title.line1')}
-                                </span>
-                                <span className="font-[italianno] text-8xl md:text-9xl italic pl-10 first-title text-nowrap">
-                                    {t('about.sticky.first-title.line2')}
-                                </span>                                
-                            </h2>
-                            <h2 className="absolute flex flex-col items-center text-neutral-50 text-center">
-                                    <span className="font-[antonio] text-7xl md:text-8xl uppercase text-nowrap pr-10 second-title">
-                                        {t('about.sticky.second-title.line1')}
-                                    </span>
-                                    <span className="font-[italianno] text-8xl md:text-9xl italic pl-10 second-title text-nowrap">
-                                        {t('about.sticky.second-title.line2')}
-                                    </span>
-                                </h2>
+                    <div className="w-full h-full p-10 flex flex-col gap-5 justify-center lg:flex-1 text-center lg:text-left lg:items-left" ref={containerRef}>
+                        <div className="max-w-125 lg:max-w-[80%]">
+                            <p className="paragraph leading-[170%]">
+                                Mon approche repose sur un équilibre entre qualité technique, attention visuelle et fluidité des interactions.
+                            </p>
+                            <p className="paragraph leading-[170%]">
+                                J'aime explorer de nouvelles solutions pour concevoir des interfaces performantes, accessibles et agréables à utiliser.
+                            </p>
                         </div>
-                        <div className="absolute left-0 top-1/2 -translate-y-1/2 p-5 flex flex-col gap-5">
-                            <div className="w-px h-15 bg-neutral-50/50 overflow-hidden">
-                                <div className="h-full w-full bg-neutral-50 -translate-y-full first-index"></div>
+                        <div className="flex flex-col gap-2.5">
+                            <div className="flex flex-col items-center lg:items-start">
+                                <h3 className="font-semibold uppercase overflow-hidden">
+                                    <span className="paragraph inline-block">
+                                        FRONT-END
+                                    </span>
+                                </h3>
+                                <p className="text-sm  text-[#999999] leading-[180%] paragraph">
+                                    React · TypeScript · Tailwind CSS
+                                </p>
                             </div>
-                            <div className="w-px h-15 bg-neutral-50/50 overflow-hidden">
-                                <div className="h-full w-full bg-neutral-50 -translate-y-full second-index"></div>
+                            <div className="flex flex-col items-center lg:items-start">
+                                <h3 className="font-semibold uppercase overflow-hidden">
+                                    <span className="paragraph inline-block">
+                                        BACK-END
+                                    </span>
+                                </h3>
+                                <p className="text-sm  text-[#999999] leading-[180%] paragraph">
+                                    Node.js · Express · Supabase
+                                </p>
+                            </div>
+                            <div className="flex flex-col items-center lg:items-start">
+                                <h3 className="font-semibold uppercase overflow-hidden">
+                                    <span className="paragraph inline-block">
+                                        DESIGN & INTERACTIONS
+                                    </span>
+                                </h3>
+                                <p className="text-sm  text-[#999999] leading-[180%] paragraph">
+                                    GSAP · Motion · UI/UX Design
+                                </p>
                             </div>
                         </div>
                     </div>
-                    <div className="h-dvh w-full flex items-center justify-center bg-neutral-50 relative contact-container">
-                        <div className="absolute w-full h-full top-1/2 left-1/2 -translate-1/2 flex items-center max-w-150 justify-center">
-                            <img
-                                src="/images/background.webp"
-                                className="h-full w-full object-cover grayscale-100 opacity-30 fade-image invert-100"
-                                alt=""
-                            />
-                        </div>
-                        <div className="flex flex-col items-center gap-10 relative">
-                            <h2 className="flex flex-col items-center">
-                                <span className="font-[antonio] text-7xl md:text-8xl lg:text-9xl xl:text-[150px] uppercase tracking-tight font-bold pr-10 md:pr-20 lg:pr-30 xl:pr-50">
-                                    {t('about.sticky.footer.title.line1')}
-                                </span>
-                                <span className="font-[italianno] text-8xl md:text-9xl italic -mb-5 lg:text-9xl xl:text-[180px]">
-                                    {t('about.sticky.footer.title.line2')}
-                                </span>
-                                <span className="font-[antonio] text-7xl md:text-8xl uppercase tracking-tight font-bold lg:text-9xl xl:text-[150px] pl-10 md:pl-20 lg:pl-30 xl:pl-50">
-                                    {t('about.sticky.footer.title.line3')}
-                                </span>
-                            </h2>
-                            <ContactButton 
-                                setContactModalIsOpen={setContactModalIsOpen}
-                                contactModalIsOpen={contactModalIsOpen}
-                            />
-                        </div>
-                        <div className="absolute bottom-0 left-0 w-full p-2.5 md:p-5 flex flex-col gap-2.5">
-                            <div className="flex justify-between items-end">
-                                <div>
-                                    <button 
-                                        type="button" 
-                                        onClick={() => navigateWithTransition('/projects')} 
-                                        className='flex items-center gap-2.5 cursor-pointer'
-                                        onMouseEnter={() => setLinkIsHovered(true)}
-                                        onMouseLeave={() => setLinkIsHovered(false)}
-                                    >
-                                        <div className='grid grid-cols-2 h-2.5 w-2.5 gap-0.5 link-item-container'>
-                                            <div className='w-full h-full bg-neutral-900 link-item'></div>
-                                            <div className='w-full h-full bg-neutral-900 link-item'></div>
-                                            <div className='w-full h-full bg-neutral-900 link-item'></div>
-                                            <div className='w-full h-full bg-neutral-900 link-item'></div>
-                                        </div>
-                                        <p className='text-sm'>
-                                            <HoverTranslate
-                                                text={t('about.sticky.footer.projects')}
-                                            />
-                                        </p>
-                                    </button>
+                    <div className="absolute top-0 left-0 flex justify-center w-full lg:flex-1 lg:flex lg:justify-center lg:relative" ref={imagesContainerRef}>
+                        <div className="flex flex-col gap-10">
+                            {data.map((item) => (
+                                <div className="h-35 w-55 lg:h-60 lg:w-75 xl:w-100 image" key={item.id}>
+                                    <img src={item.images.mockup[0]} className="h-full w-full object-cover" alt="" />
                                 </div>
-                                <div className="relative">
-                                    <div className='absolute right-0 -top-11 overflow-hidden'>
-                                        <p className='back-to-top-container overflow-hidden text-nowrap px-2.5 py-1 bg-neutral-950 text-neutral-50 rounded-lg uppercase font-[antonio] font-light'>
-                                            <span className='inline-block back-to-top-text'>
-                                                Back to top
-                                            </span>
-                                        </p>
-                                    </div>
-                                    <button 
-                                        type='button' 
-                                        onMouseEnter={() => setIsHovered(true)}
-                                        onMouseLeave={() => setIsHovered(false)}
-                                        onClick={backToTop} 
-                                        className='bg-neutral-900 rounded-full w-12 h-12 flex text-xl items-center justify-center text-neutral-50 cursor-pointer hover:scale-[0.9] duration-300'>
-                                        <span>
-                                            ↑
-                                        </span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>                        
+                            ))}
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
+        </div>
     )
 }
