@@ -62,15 +62,13 @@
             }
         },
         "sticky": {
-            "first-title": {
-                "line1": "Details",
-                "line2": "Matter"
-            },
-            "second-title": {
-                "line1": "From Idea",
-                "line2": "To Production"
-            },
-            "footer": {
+            "text": {
+                "paragraph1": "My approach is based on a balance between technical quality, visual attention to detail, and smooth interactions.",
+                "paragraph2": "I enjoy exploring new solutions to build interfaces that are performant, accessible, and enjoyable to use."
+            }            
+        }
+    },
+    "footer": {
                 "title": {
                     "line1": "Let's create",
                     "line2": "Something",
@@ -78,9 +76,7 @@
                 },
                 "button": "Get in touch",
                 "projects": "All Projects"
-            }
-        }
-    },
+            },
     "policy": {
         "title": {
             "line1": "Privacy",

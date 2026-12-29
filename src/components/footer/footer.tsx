@@ -58,13 +58,13 @@ export default function Footer({contactModalIsOpen, setContactModalIsOpen, navig
             <div className="flex flex-col items-center gap-10 relative">
                 <h2 className="flex flex-col items-center">
                     <span className="font-[antonio] text-7xl md:text-8xl lg:text-9xl xl:text-[150px] uppercase tracking-tight font-bold pr-10 md:pr-20 lg:pr-30 xl:pr-50">
-                        {t('about.sticky.footer.title.line1')}
+                        {t('footer.title.line1')}
                     </span>
                     <span className="font-[italianno] text-8xl md:text-9xl italic -mb-5 lg:text-9xl xl:text-[180px]">
-                        {t('about.sticky.footer.title.line2')}
+                        {t('footer.title.line2')}
                     </span>
                     <span className="font-[antonio] text-7xl md:text-8xl uppercase tracking-tight font-bold lg:text-9xl xl:text-[150px] pl-10 md:pl-20 lg:pl-30 xl:pl-50">
-                        {t('about.sticky.footer.title.line3')}
+                        {t('footer.title.line3')}
                     </span>
                 </h2>
                 <ContactButton
@@ -90,7 +90,7 @@ export default function Footer({contactModalIsOpen, setContactModalIsOpen, navig
                             </div>
                             <p className='text-sm'>
                                 <HoverTranslate
-                                    text={t('about.sticky.footer.projects')}
+                                    text={t('footer.projects')}
                                 />
                             </p>
                         </button>

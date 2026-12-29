@@ -57,7 +57,7 @@ export default function ContactButton({ setContactModalIsOpen, contactModalIsOpe
 
             </span>
             <span className="mix-blend-difference text-white">
-                {t('about.sticky.footer.button')}
+                {t('footer.button')}
             </span>
         </button>
     )

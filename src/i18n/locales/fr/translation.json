@@ -62,15 +62,13 @@
         }
     },
     "sticky": {
-        "first-title": {
-            "line1": "Sortir",
-            "line2": "Du cadre"
-        },
-        "second-title": {
-            "line1": "Voir",
-            "line2": "Plus grand"
-        },
-        "footer": {
+        "text": {
+            "paragraph1": "Mon approche repose sur un équilibre entre qualité technique, attention visuelle et fluidité des interactions.",
+            "paragraph2": "J'aime explorer de nouvelles solutions pour concevoir des interfaces performantes, accessibles et agréables à utiliser."
+        }        
+    }
+    },
+    "footer": {
             "title": {
                 "line1": "Du concept",
                 "line2": "Au digital",
@@ -78,9 +76,7 @@
             },
             "button": "Me contacter",
             "projects": "Tous les projets"
-        }
-    }
-    },
+        },
     "policy": {
         "title": {
         "line1": "Politique",

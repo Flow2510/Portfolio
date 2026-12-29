@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText"
 import { useEffect, useRef } from "react"
 import data from '../../data/projects.json'
 import Lenis from "lenis"
+import { useTranslation } from "react-i18next"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -16,6 +17,7 @@ export default function AnimatedCta({ isDesktop } : AboutStickyProps){
     const sectionRef = useRef<HTMLElement>(null)
     const containerRef = useRef<HTMLDivElement>(null)
     const imagesContainerRef = useRef<HTMLDivElement>(null)
+    const { t } = useTranslation()
 
     useEffect(() => {
         const lenis = new Lenis()
@@ -116,10 +118,10 @@ export default function AnimatedCta({ isDesktop } : AboutStickyProps){
                     <div className="w-full h-full p-10 flex flex-col gap-5 justify-center lg:flex-1 text-center lg:text-left lg:items-left" ref={containerRef}>
                         <div className="max-w-125 lg:max-w-[80%]">
                             <p className="paragraph leading-[170%]">
-                                Mon approche repose sur un équilibre entre qualité technique, attention visuelle et fluidité des interactions.
+                                {t("about.sticky.text.paragraph1")}
                             </p>
                             <p className="paragraph leading-[170%]">
-                                J'aime explorer de nouvelles solutions pour concevoir des interfaces performantes, accessibles et agréables à utiliser.
+                                {t("about.sticky.text.paragraph2")}
                             </p>
                         </div>
                         <div className="flex flex-col gap-2.5">
